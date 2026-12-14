@@ -2237,9 +2237,9 @@ def PlotImagery(
                 fault_trace = np.genfromtxt(faults[kfault])
                 fig.plot(x=fault_trace[:, 0], y=fault_trace[:, 1], pen="1p,black")
 
-        pygmt.makecpt(cmap="roma", series=[min_obs_abs, max_obs_abs])
+        pygmt.makecpt(cmap="vik", series=[min_obs_abs, max_obs_abs])
         fig.plot(
-            x=lons, y=lats, style="c0.1c", cmap=True, fill=values[sub], pen="0.5p,black"
+            x=lons, y=lats, style="c0.05c", cmap=True, fill=values[sub], pen=None
         )
 
         fig.colorbar(
