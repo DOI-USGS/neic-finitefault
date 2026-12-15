@@ -69,7 +69,7 @@ def test_select_velmodel():
                     / "info"
                     / "LITHO1.0.nc"
                 },
-                directory = tempdir,
+                directory=tempdir,
             )
             == velmodel
         )

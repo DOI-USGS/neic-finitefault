@@ -1,8 +1,9 @@
+import pathlib
 import unittest
 from unittest import mock
 
-import pathlib
 import numpy as np
+
 from ffm.acquisition.parsing import parse_noaa_dart
 from ffm.data_processing import process_dart
 from ffm.data_types.dartstation import DartStation

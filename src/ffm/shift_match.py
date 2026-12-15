@@ -653,7 +653,11 @@ def shift_match_regional(
     return files
 
 
-def save_waveforms(data_type: str, files: List[dict], directory: Union[pathlib.Path, str] = pathlib.Path()):
+def save_waveforms(
+    data_type: str,
+    files: List[dict],
+    directory: Union[pathlib.Path, str] = pathlib.Path(),
+):
     """Save all of the waveforms listed in the files list
 
     :param data_type: The data type

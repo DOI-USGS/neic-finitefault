@@ -3,10 +3,10 @@ import json
 import logging
 import os
 import pathlib
-from re import L
 import shutil
 import subprocess
 import tempfile
+from re import L
 from unittest import mock
 
 import numpy as np
@@ -17,12 +17,12 @@ from ffm.data_management import filling_data_dicts
 from ffm.green_functions import fk_green_fun1
 from ffm.input_files import write_green_file, write_velmodel
 from ffm.inversion_chen_new import (
+    __update_types,
     _automatic2,
     automatic_usgs,
     processing,
     set_directory_structure,
     writing_inputs0,
-    __update_types,
 )
 from ffm.management import default_dirs
 from ffm.seismic_tensor import get_tensor, planes_from_tensor

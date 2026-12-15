@@ -100,10 +100,18 @@ def test_fk_green_fun1():
     tempdir = pathlib.Path(tempfile.mkdtemp())
     try:
         cgnss = fk_green_fun1(
-            get_sampling_filter(), get_tensor_info(), "test_location", cgnss=True, directory=tempdir,
+            get_sampling_filter(),
+            get_tensor_info(),
+            "test_location",
+            cgnss=True,
+            directory=tempdir,
         )
         gnss = fk_green_fun1(
-            get_sampling_filter(), get_tensor_info(), "test_location", cgnss=False, directory=tempdir,
+            get_sampling_filter(),
+            get_tensor_info(),
+            "test_location",
+            cgnss=False,
+            directory=tempdir,
         )
         assert cgnss == {
             "location": "test_location",

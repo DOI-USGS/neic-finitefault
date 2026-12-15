@@ -3,12 +3,12 @@ import os
 import pathlib
 import shutil
 import tempfile
+import unittest
 from itertools import islice
 from operator import itemgetter
-import unittest
-import pandas as pd
 
 import numpy as np
+import pandas as pd
 
 from ffm.dart_tools import (
     dart_gf_time_freq_domain,
@@ -24,8 +24,8 @@ from ffm.dart_tools import (
 )
 
 from .testutils import (
-    RESULTS_DIR,
     DATA_DIR,
+    RESULTS_DIR,
     get_dart_waves_json,
     get_segments_data,
     get_tensor_info,
