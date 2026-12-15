@@ -23,6 +23,11 @@ PLOTDIR = _plots               # Directory for plots
 # Compiler flags can be specified here or set as an environment variable
 FFLAGS = -O2 -fopenmp
 
+# the macOS linker needs the SDK to find libSystem
+ifeq ($(shell uname -s),Darwin)
+export SDKROOT ?= $(shell xcrun --show-sdk-path)
+endif
+
 # ---------------------------------
 # package sources for this program:
 # ---------------------------------
