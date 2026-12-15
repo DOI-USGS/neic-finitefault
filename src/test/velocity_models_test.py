@@ -57,16 +57,21 @@ def test_process_line():
 
 
 def test_select_velmodel():
-    velmodel = get_velmodel_data()
-    assert (
-        select_velmodel(
-            TENSOR,
-            {
-                "litho_model": pathlib.Path(__file__).parent.parent.parent
-                / "fortran_code"
-                / "info"
-                / "LITHO1.0.nc"
-            },
+    tempdir = pathlib.Path(tempfile.mkdtemp())
+    try:
+        velmodel = get_velmodel_data()
+        assert (
+            select_velmodel(
+                TENSOR,
+                {
+                    "litho_model": pathlib.Path(__file__).parent.parent.parent
+                    / "fortran_code"
+                    / "info"
+                    / "LITHO1.0.nc"
+                },
+                directory = tempdir,
+            )
+            == velmodel
         )
-        == velmodel
-    )
+    finally:
+        shutil.rmtree(tempdir)

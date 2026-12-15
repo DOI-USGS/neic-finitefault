@@ -346,7 +346,7 @@ def shift_match(
                         data_type, plot=plot, event=i + 1, directory=directory
                     )
                     files += shift_files
-        save_waveforms(data_type, files)
+        save_waveforms(data_type, files, directory = directory)
     elif option == "manual":
         modify_dict: dict = {}
         if data_type in ["body", "surf"]:

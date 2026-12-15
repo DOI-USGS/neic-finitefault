@@ -302,43 +302,51 @@ class TestDartTools(unittest.TestCase):
         dtopo_fname = make_ffm_kinematic_dtopo(
             ffm_solution, self.tempdir, makeplots=False
         )
-        dtopo_10 = pd.read_csv(dtopo_fname, names=["index", "lon", "lat", "dtopo"])
+        # the dtopo files are whitespace-separated, written with 9 decimals
+        dtopo_10 = pd.read_csv(
+            dtopo_fname, sep=r"\s+", names=["index", "lon", "lat", "dtopo"]
+        )
         dtopo_target_10 = pd.read_csv(
             RESULTS_DIR / "NP1" / "kinematic_dtopo.tt1",
+            sep=r"\s+",
             names=["index", "lon", "lat", "dtopo"],
         )
         np.testing.assert_array_equal(
             dtopo_10["index"].values, dtopo_target_10["index"].values
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["lat"].values, dtopo_target_10["lat"].values, decimal=10
+            dtopo_10["lat"].values, dtopo_target_10["lat"].values, decimal=8
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["lon"].values, dtopo_target_10["lon"].values, decimal=10
+            dtopo_10["lon"].values, dtopo_target_10["lon"].values, decimal=8
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["dtopo"].values, dtopo_target_10["dtopo"].values, decimal=10
+            dtopo_10["dtopo"].values, dtopo_target_10["dtopo"].values, decimal=8
         )
 
     def test_make_ffm_static_dtopo(self):
         ffm_solution = RESULTS_DIR / "NP1" / "Solution.txt"
         dtopo_fname = make_ffm_static_dtopo(ffm_solution, self.tempdir, makeplots=False)
-        dtopo_10 = pd.read_csv(dtopo_fname, names=["index", "lon", "lat", "dtopo"])
+        # the dtopo files are whitespace-separated, written with 9 decimals
+        dtopo_10 = pd.read_csv(
+            dtopo_fname, sep=r"\s+", names=["index", "lon", "lat", "dtopo"]
+        )
         dtopo_target_10 = pd.read_csv(
             RESULTS_DIR / "NP1" / "static_dtopo.tt1",
+            sep=r"\s+",
             names=["index", "lon", "lat", "dtopo"],
         )
         np.testing.assert_array_equal(
             dtopo_10["index"].values, dtopo_target_10["index"].values
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["lat"].values, dtopo_target_10["lat"].values, decimal=10
+            dtopo_10["lat"].values, dtopo_target_10["lat"].values, decimal=8
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["lon"].values, dtopo_target_10["lon"].values, decimal=10
+            dtopo_10["lon"].values, dtopo_target_10["lon"].values, decimal=8
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["dtopo"].values, dtopo_target_10["dtopo"].values, decimal=10
+            dtopo_10["dtopo"].values, dtopo_target_10["dtopo"].values, decimal=8
         )
 
     def test_dart_high_res_locations(self):
