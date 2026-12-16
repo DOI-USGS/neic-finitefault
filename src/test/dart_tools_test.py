@@ -424,7 +424,9 @@ class TestDartTools(unittest.TestCase):
         dtopo_file = RESULTS_DIR / "NP1" / "kinematic_dtopo.tt1"
         hyp_lon, hyp_lat = -71.674, -31.573
         output_dir = self.tempdir / "dtopo_pngs"
-        plot_dtopo_snapshots(dtopo_file, hyp_lon, hyp_lat, output_dir)
+        plot_dtopo_snapshots(
+            dtopo_file, hyp_lon, hyp_lat, output_dir, directory=self.tempdir
+        )
         assert (output_dir / "dtopo_t50.00.png").exists()
         assert (output_dir / "dtopo_animation.gif").exists()
 
