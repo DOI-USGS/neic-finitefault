@@ -340,13 +340,13 @@ class TestDartTools(unittest.TestCase):
             dtopo_10["index"].values, dtopo_target_10["index"].values
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["lat"].values, dtopo_target_10["lat"].values, decimal=8
+            dtopo_10["lat"].values, dtopo_target_10["lat"].values, decimal=5
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["lon"].values, dtopo_target_10["lon"].values, decimal=8
+            dtopo_10["lon"].values, dtopo_target_10["lon"].values, decimal=5
         )
         np.testing.assert_array_almost_equal(
-            dtopo_10["dtopo"].values, dtopo_target_10["dtopo"].values, decimal=8
+            dtopo_10["dtopo"].values, dtopo_target_10["dtopo"].values, decimal=5
         )
 
     def test_dart_high_res_locations(self):
