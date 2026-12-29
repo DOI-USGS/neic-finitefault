@@ -5,8 +5,9 @@ import shutil
 import tempfile
 
 from ffm.fault_plane import point_sources_param
-from ffm.plot_Map import PlotMap
 from ffm.model.result.solution import Solution
+from ffm.plot_Map import PlotMap
+
 from .testutils import (
     RESULTS_DIR,
     get_cgnss_json,

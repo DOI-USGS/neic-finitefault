@@ -5,8 +5,8 @@ import tempfile
 import numpy as np
 
 from ffm.fault_plane import point_sources_param
-from ffm.model.result.solution import Solution
 from ffm.load_ffm_model import load_ffm_model
+from ffm.model.result.solution import Solution
 
 from .testutils import RESULTS_DIR, get_segments_data, get_tensor_info
 

@@ -4,6 +4,8 @@ MY_BIN=.
 # -mcmodel is x86-64-specific; not supported (and not needed) on macOS arm64
 ifeq ($(shell uname -s),Darwin)
 MCMODEL_MEDIUM =
+# the linker needs the macOS SDK to find libSystem
+export SDKROOT ?= $(shell xcrun --show-sdk-path)
 else
 MCMODEL_MEDIUM = -mcmodel=medium
 endif

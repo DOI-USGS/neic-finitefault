@@ -10,6 +10,8 @@ modules2 = $(modules) static_data.o imagery_data.o misfit_eval.o regularization.
 ifeq ($(shell uname -s),Darwin)
 MCMODEL_MEDIUM =
 MCMODEL_LARGE =
+# the linker needs the macOS SDK to find libSystem
+export SDKROOT ?= $(shell xcrun --show-sdk-path)
 else
 MCMODEL_MEDIUM = -mcmodel=medium
 MCMODEL_LARGE = -mcmodel=large

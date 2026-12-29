@@ -3,8 +3,8 @@ import shutil
 import tempfile
 
 from ffm import get_outputs
-from ffm.static2fsp import static_to_fsp
 from ffm.model.result.solution import Solution
+from ffm.static2fsp import static_to_fsp
 
 from .testutils import (
     RESULTS_DIR,

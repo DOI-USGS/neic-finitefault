@@ -7,6 +7,8 @@ modules2 = $(modules) geodesics.o retrieve_gf.o wave_travel.o bpfilter.o fast_fo
 # -mcmodel is x86-64-specific; not supported (and not needed) on macOS arm64
 ifeq ($(shell uname -s),Darwin)
 MCMODEL_LARGE =
+# the linker needs the macOS SDK to find libSystem
+export SDKROOT ?= $(shell xcrun --show-sdk-path)
 else
 MCMODEL_LARGE = -mcmodel=large
 endif

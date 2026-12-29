@@ -18,3 +18,7 @@ ensure correctness and reproducibility.
 Merge requests including AI assistance:
 
 [Added ability to weight datasets](https://code.usgs.gov/ghsc/neic/algorithms/neic-finitefault/-/merge_requests/221), Model: Gemini 3.8
+
+[Added optional rise time smoothing](https://code.usgs.gov/ghsc/neic/algorithms/neic-finitefault/-/merge_requests/218),Model: Claude Code with Claude Fable 5
+
+[Updated FORTRAN compiling on Mac](https://code.usgs.gov/ghsc/neic/algorithms/neic-finitefault/-/merge_requests/232), Model: Kiro auto

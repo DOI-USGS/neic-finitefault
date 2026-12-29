@@ -653,14 +653,21 @@ def shift_match_regional(
     return files
 
 
-def save_waveforms(data_type: str, files: List[dict]):
+def save_waveforms(
+    data_type: str,
+    files: List[dict],
+    directory: Union[pathlib.Path, str] = pathlib.Path(),
+):
     """Save all of the waveforms listed in the files list
 
     :param data_type: The data type
     :type data_type: str
     :param files: The list of file property dictionaries
     :type files: List[dict]
+    :param directory: Where the files should be written to, defaults to pathlib.Path()
+    :type directory: Union[pathlib.Path, str], optional
     """
+    directory = pathlib.Path(directory)
     if data_type == "body":
         json_file = "tele_waves.json"
     if data_type == "strong":
@@ -669,7 +676,7 @@ def save_waveforms(data_type: str, files: List[dict]):
         json_file = "cgnss_waves.json"
     if data_type == "surf":
         json_file = "surf_waves.json"
-    with open(json_file, "w") as f:
+    with open(directory / json_file, "w") as f:
         json.dump(
             files,
             f,

@@ -3,7 +3,6 @@ import os
 import pathlib
 import shutil
 import tempfile
-from ffm.model.result.solution import Solution
 from test.testutils import (
     RESULTS_DIR,
     get_cgnss_json,
@@ -21,6 +20,7 @@ import pytest
 
 from ffm.fault_plane import point_sources_param, shear_modulous
 from ffm.get_outputs import get_imagery, retrieve_gnss
+from ffm.model.result.solution import Solution
 from ffm.plot_graphic import (
     PlotComparisonMap,
     PlotImagery,

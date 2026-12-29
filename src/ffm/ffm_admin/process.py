@@ -346,7 +346,7 @@ def shift_match(
                         data_type, plot=plot, event=i + 1, directory=directory
                     )
                     files += shift_files
-        save_waveforms(data_type, files)
+        save_waveforms(data_type, files, directory=directory)
     elif option == "manual":
         modify_dict: dict = {}
         if data_type in ["body", "surf"]:
@@ -390,7 +390,7 @@ def shift_match(
                 data_type, station_dict=modify_dict, plot=plot, directory=directory
             )
             files += shift_files
-        save_waveforms(data_type, files)
+        save_waveforms(data_type, files, directory=directory)
     else:
         print("Option unknown. Choose '-o auto' or '-o manual'")
         tensor_file = directory / "tensor_info.json"

@@ -584,7 +584,11 @@ def make_ffm_kinematic_dtopo(
     if makeplots == True:
         # Plot dtopo GIF
         plot_dtopo_snapshots(
-            dtopo_fname, LON[ind_hyp], LAT[ind_hyp], output_dir=plots_out
+            dtopo_fname,
+            LON[ind_hyp],
+            LAT[ind_hyp],
+            output_dir=plots_out,
+            directory=directory,
         )
 
     return dtopo_fname
@@ -596,6 +600,7 @@ def plot_dtopo_snapshots(
     hyp_lat: float,
     output_dir: Union[pathlib.Path, str] = "dtopo_pngs",
     gif_name: str = "dtopo_animation.gif",
+    directory: Union[pathlib.Path, str] = pathlib.Path(),
 ):
     """
     Reads a dtopo file and saves a PNG for each time step, showing deformation as a function of lon/lat.
@@ -612,14 +617,17 @@ def plot_dtopo_snapshots(
     :type output_dir: str
     :param gif_name: filename of GIF of kinematic seafloor displacement. Default is 'dtopo_animation.gif'.
     :type gif_name: str
+    :param directory: Working directory
+    :type directory: Union[pathlib.Path, str]
     """
 
+    directory = pathlib.Path(directory)
     pygmt.makecpt(
         cmap="gray",
         series=[-8000, 0],
         continuous=False,
         background="True",
-        output="dtopo.cpt",
+        output=directory / "dtopo.cpt",
     )
 
     # Load data
@@ -635,7 +643,7 @@ def plot_dtopo_snapshots(
         series=[-range_deformation, range_deformation],
         continuous=False,
         background="True",
-        output="deformation.cpt",
+        output=directory / "deformation.cpt",
     )
 
     # Create output directory if it doesn't exist
@@ -686,7 +694,7 @@ def plot_dtopo_snapshots(
             projection="M12c",  # Mercator projection with a width of 12 centimeters
             region=region_2d,
             grid=grd_relief,  # Use elevation grid for z values
-            cmap="dtopo.cpt",  # Use colormap created for the topography
+            cmap=directory / "dtopo.cpt",  # Use colormap created for the topography
             surftype="i",  # Create an image plot
             shading="+a45/135+nt1",
             frame=True,
@@ -698,7 +706,8 @@ def plot_dtopo_snapshots(
             region=region_2d,
             grid=grd_relief,  # Use elevation grid for z values
             drapegrid=disp_grid,  # Use disp grid for color-coding
-            cmap="deformation.cpt",  # Use colormap created for the seafloor deformation
+            cmap=directory
+            / "deformation.cpt",  # Use colormap created for the seafloor deformation
             surftype="i",  # Create an image plot
             shading="+a45/135+nt0.2",
             frame=True,

@@ -17,9 +17,10 @@ from test.testutils import (
 )
 
 import pytest
-from ffm.model.result.solution import Solution
+
 from ffm.fault_plane import point_sources_param, shear_modulous
 from ffm.get_outputs import get_imagery, retrieve_gnss
+from ffm.model.result.solution import Solution
 from ffm.plot_graphic_NEIC import (
     PlotComparisonMap,
     PlotImagery,

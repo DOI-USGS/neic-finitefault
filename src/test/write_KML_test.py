@@ -1,9 +1,10 @@
 import pathlib
 import shutil
 import tempfile
-from ffm.model.result.solution import Solution
+
 from ffm import get_outputs
 from ffm.fault_plane import point_sources_param
+from ffm.model.result.solution import Solution
 from ffm.write_KML import PlotMap_KML
 
 from .testutils import END_TO_END_DIR, RESULTS_DIR, get_segments_data, get_tensor_info
